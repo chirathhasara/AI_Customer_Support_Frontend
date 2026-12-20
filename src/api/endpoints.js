@@ -38,4 +38,10 @@ export const ENDPOINTS = {
     USER_ROLE: (id) => `/admin/users/${id}/role`,
     AUDIT_LOGS: '/admin/audit-logs',
   },
+  KNOWLEDGE: {
+    DOCUMENTS: '/knowledge/documents',
+    DOCUMENT_DETAIL: (id) => `/knowledge/documents/${id}`,
+    REINDEX: (id) => `/knowledge/documents/${id}/reindex`,
+    SEARCH: '/knowledge/search',
+  },
 }

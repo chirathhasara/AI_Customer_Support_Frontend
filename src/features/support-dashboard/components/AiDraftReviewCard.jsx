@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { AlertCircle, Send, XCircle } from 'lucide-react'
+import { AlertCircle, BookOpen, Send, XCircle } from 'lucide-react'
+import Badge from '../../../components/ui/Badge'
 import Button from '../../../components/ui/Button'
 
 export default function AiDraftReviewCard({ draft, onApprove, onReject, busy }) {
@@ -31,6 +32,35 @@ export default function AiDraftReviewCard({ draft, onApprove, onReject, busy }) 
         onChange={(e) => setBody(e.target.value)}
         className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs leading-relaxed text-slate-800 focus:border-ai-600 focus:outline-none focus:ring-2 focus:ring-ai-600/20"
       />
+
+      {draft.citations?.length > 0 && (
+        <div className="space-y-1.5 border-t border-slate-100 pt-2.5">
+          <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+            <BookOpen className="h-3 w-3 text-ai-600" />
+            Knowledge Base Citations ({draft.citations.length})
+          </div>
+          <div className="space-y-1.5">
+            {draft.citations.map((cite, idx) => (
+              <div
+                key={`${cite.document_id}-${cite.chunk_index}-${idx}`}
+                className="rounded-md border border-slate-200 bg-slate-50 p-2 text-[11px]"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-semibold text-slate-800">
+                    {cite.document_title} (v{cite.version})
+                  </span>
+                  {typeof cite.similarity === 'number' && (
+                    <Badge tone="violet">{Math.round(cite.similarity * 100)}%</Badge>
+                  )}
+                </div>
+                {cite.excerpt && (
+                  <p className="mt-1 line-clamp-2 text-slate-600">{cite.excerpt}</p>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       <div className="flex flex-wrap items-center gap-2">
         <Button

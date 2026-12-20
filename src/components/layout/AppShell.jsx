@@ -1,5 +1,6 @@
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import {
+  BookOpen,
   ClipboardList,
   FolderKanban,
   Inbox,
@@ -64,6 +65,10 @@ export default function AppShell() {
               <NavLink to="/support/tickets" className={navLinkClass}>
                 <Inbox className="h-4 w-4" />
                 Ticket Queue
+              </NavLink>
+              <NavLink to="/support/knowledge" className={navLinkClass}>
+                <BookOpen className="h-4 w-4" />
+                Knowledge Base
               </NavLink>
             </div>
           )}
