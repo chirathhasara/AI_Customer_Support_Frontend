@@ -12,7 +12,10 @@ import { adminApi } from '../api/adminApi'
 export default function CompanySettingsPage() {
   const [form, setForm] = useState({
     auto_analyze_tickets: true,
-    default_ai_model: 'gemini-2.5-flash',
+    auto_send_safe_replies: false,
+    auto_send_min_confidence: 0.85,
+    auto_send_require_citation: true,
+    default_ai_model: 'gemini-3.5-flash',
     escalation_confidence_threshold: 0.7,
     email_notifications_enabled: true,
     monthly_ai_token_limit: '',
@@ -32,7 +35,10 @@ export default function CompanySettingsPage() {
           const s = res.data
           setForm({
             auto_analyze_tickets: Boolean(s.auto_analyze_tickets),
-            default_ai_model: s.default_ai_model || 'gemini-2.5-flash',
+            auto_send_safe_replies: Boolean(s.auto_send_safe_replies),
+            auto_send_min_confidence: s.auto_send_min_confidence ?? 0.85,
+            auto_send_require_citation: s.auto_send_require_citation ?? true,
+            default_ai_model: s.default_ai_model || 'gemini-3.5-flash',
             escalation_confidence_threshold: s.escalation_confidence_threshold ?? 0.7,
             email_notifications_enabled: Boolean(s.email_notifications_enabled),
             monthly_ai_token_limit:
@@ -61,6 +67,9 @@ export default function CompanySettingsPage() {
     try {
       const res = await adminApi.updateSettings({
         auto_analyze_tickets: form.auto_analyze_tickets,
+        auto_send_safe_replies: form.auto_send_safe_replies,
+        auto_send_min_confidence: Number(form.auto_send_min_confidence),
+        auto_send_require_citation: form.auto_send_require_citation,
         default_ai_model: form.default_ai_model,
         escalation_confidence_threshold: Number(form.escalation_confidence_threshold),
         email_notifications_enabled: form.email_notifications_enabled,
@@ -115,6 +124,69 @@ export default function CompanySettingsPage() {
             />
           </div>
 
+          <div className="space-y-4 rounded-xl border border-ai-200 bg-ai-50/50 p-4">
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <p className="text-sm font-semibold text-ai-600">Smart Auto-Reply (Autonomous Mode)</p>
+                <p className="text-xs text-slate-600">
+                  Automatically send AI replies to customers on safe, routine tickets. Sensitive,
+                  escalated, or low-confidence tickets still require human approval.
+                </p>
+              </div>
+              <input
+                type="checkbox"
+                checked={form.auto_send_safe_replies}
+                onChange={(e) =>
+                  setForm((p) => ({ ...p, auto_send_safe_replies: e.target.checked }))
+                }
+                className="mt-1 h-4 w-4 rounded border-slate-300 text-ai-600"
+              />
+            </div>
+
+            {form.auto_send_safe_replies && (
+              <div className="space-y-3 border-t border-ai-200/70 pt-3">
+                <div className="space-y-1">
+                  <label
+                    htmlFor="auto_send_min_confidence"
+                    className="flex items-center justify-between text-xs font-medium text-slate-700"
+                  >
+                    <span>Minimum confidence for auto-send</span>
+                    <span className="font-mono text-ai-600">
+                      {Math.round(Number(form.auto_send_min_confidence) * 100)}%
+                    </span>
+                  </label>
+                  <input
+                    id="auto_send_min_confidence"
+                    type="range"
+                    min="0.60"
+                    max="0.95"
+                    step="0.05"
+                    value={form.auto_send_min_confidence}
+                    onChange={(e) =>
+                      setForm((p) => ({
+                        ...p,
+                        auto_send_min_confidence: Number(e.target.value),
+                      }))
+                    }
+                    className="w-full accent-ai-600"
+                  />
+                </div>
+
+                <label className="flex items-center justify-between gap-3 text-xs text-slate-700 cursor-pointer">
+                  <span>Require at least one Knowledge Base citation before auto-sending</span>
+                  <input
+                    type="checkbox"
+                    checked={form.auto_send_require_citation}
+                    onChange={(e) =>
+                      setForm((p) => ({ ...p, auto_send_require_citation: e.target.checked }))
+                    }
+                    className="h-4 w-4 rounded border-slate-300 text-ai-600"
+                  />
+                </label>
+              </div>
+            )}
+          </div>
+
           <div className="flex items-start justify-between gap-4 border-b border-slate-100 pb-4">
             <div>
               <p className="text-sm font-medium text-slate-900">Email notifications</p>
@@ -138,8 +210,9 @@ export default function CompanySettingsPage() {
             value={form.default_ai_model}
             onChange={(e) => setForm((p) => ({ ...p, default_ai_model: e.target.value }))}
           >
-            <option value="gemini-2.5-flash">gemini-2.5-flash (Fast &amp; Cost-Effective)</option>
-            <option value="gemini-2.5-pro">gemini-2.5-pro (Deeper Reasoning)</option>
+            <option value="gemini-3.5-flash">gemini-3.5-flash (Fast &amp; Balanced — Recommended)</option>
+            <option value="gemini-3.1-flash-lite">gemini-3.1-flash-lite (Fastest &amp; Lowest Cost)</option>
+            <option value="gemini-3.1-pro-preview">gemini-3.1-pro-preview (Deeper Reasoning)</option>
           </Select>
 
           <div className="space-y-1.5">

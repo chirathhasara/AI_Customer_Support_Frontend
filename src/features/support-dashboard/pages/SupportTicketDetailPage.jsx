@@ -164,6 +164,9 @@ export default function SupportTicketDetailPage() {
 
       <EscalationBanner escalation={ticket.active_escalation} onResolved={loadData} />
 
+      {/* Full-width horizontal AI Investigation Workspace */}
+      <AiInvestigationPanel ticket={ticket} onTicketUpdated={loadData} />
+
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         {/* Conversation & Composer */}
         <div className="space-y-5 lg:col-span-2">
@@ -240,9 +243,6 @@ export default function SupportTicketDetailPage() {
               )}
             </dl>
           </Card>
-
-          {/* Phase 2 AI Investigation Panel */}
-          <AiInvestigationPanel ticket={ticket} onTicketUpdated={loadData} />
         </div>
       </div>
     </div>

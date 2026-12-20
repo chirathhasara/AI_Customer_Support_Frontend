@@ -289,7 +289,7 @@ export default function WebhooksPage() {
             required
             value={form.url}
             onChange={(e) => setForm((p) => ({ ...p, url: e.target.value }))}
-            placeholder="https://example.com/webhooks/resolveai"
+            placeholder="https://example.com/webhooks/clearticket"
           />
           <Input
             id="wh-secret"

@@ -51,7 +51,7 @@ export default function LoginPage() {
             <Sparkles className="h-5 w-5" />
           </div>
           <h1 className="mt-4 text-2xl font-bold tracking-tight text-slate-900">
-            Sign in to ResolveAI
+            Sign in to ClearTicket
           </h1>
           <p className="mt-1 text-sm text-slate-600">
             AI-Assisted Customer Support &amp; Ticket Resolution Platform
