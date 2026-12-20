@@ -12,9 +12,12 @@ import SupportTicketDetailPage from '../features/support-dashboard/pages/Support
 import TicketQueuePage from '../features/support-dashboard/pages/TicketQueuePage'
 import KnowledgeBasePage from '../features/knowledge-base/pages/KnowledgeBasePage'
 import AgentMonitoringPage from '../features/agent-monitoring/pages/AgentMonitoringPage'
+import AnalyticsPage from '../features/admin/pages/AnalyticsPage'
 import AuditLogsPage from '../features/admin/pages/AuditLogsPage'
 import CategoriesPage from '../features/admin/pages/CategoriesPage'
+import CompanySettingsPage from '../features/admin/pages/CompanySettingsPage'
 import UsersAndRolesPage from '../features/admin/pages/UsersAndRolesPage'
+import WebhooksPage from '../features/admin/pages/WebhooksPage'
 import { ROLES, SUPPORT_STAFF_ROLES } from '../lib/constants'
 import { defaultHomeRoute } from '../lib/permissions'
 
@@ -53,11 +56,14 @@ export default function AppRouter() {
               <RoleGuard allowedRoles={[ROLES.SUPPORT_MANAGER, ROLES.COMPANY_ADMIN]} />
             }
           >
+            <Route path="/admin/analytics" element={<AnalyticsPage />} />
             <Route path="/admin/categories" element={<CategoriesPage />} />
           </Route>
 
           <Route element={<RoleGuard allowedRoles={[ROLES.COMPANY_ADMIN]} />}>
             <Route path="/admin/users" element={<UsersAndRolesPage />} />
+            <Route path="/admin/webhooks" element={<WebhooksPage />} />
+            <Route path="/admin/settings" element={<CompanySettingsPage />} />
             <Route path="/admin/audit-logs" element={<AuditLogsPage />} />
           </Route>
         </Route>

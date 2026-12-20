@@ -35,6 +35,12 @@ export const ENDPOINTS = {
     AGENTS: '/support/agents',
   },
   ADMIN: {
+    ANALYTICS: '/admin/analytics',
+    SETTINGS: '/admin/settings',
+    WEBHOOKS: '/admin/webhooks',
+    WEBHOOK_DETAIL: (id) => `/admin/webhooks/${id}`,
+    WEBHOOK_DELIVERIES: (id) => `/admin/webhooks/${id}/deliveries`,
+    WEBHOOK_TEST: (id) => `/admin/webhooks/${id}/test`,
     CATEGORIES: '/admin/categories',
     CATEGORY_DETAIL: (id) => `/admin/categories/${id}`,
     USERS: '/admin/users',

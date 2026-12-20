@@ -1,16 +1,19 @@
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import {
   Activity,
+  BarChart3,
   BookOpen,
   ClipboardList,
   FolderKanban,
   Inbox,
   LogOut,
   PlusCircle,
+  Settings,
   ShieldCheck,
   Sparkles,
   Ticket,
   Users,
+  Webhook,
 } from 'lucide-react'
 import Badge from '../ui/Badge'
 import { formatRoleLabel } from '../../lib/formatters'
@@ -98,16 +101,30 @@ export default function AppShell() {
                 Administration
               </p>
               {manageCategories && (
-                <NavLink to="/admin/categories" className={navLinkClass}>
-                  <FolderKanban className="h-4 w-4" />
-                  Categories
-                </NavLink>
+                <>
+                  <NavLink to="/admin/analytics" className={navLinkClass}>
+                    <BarChart3 className="h-4 w-4" />
+                    Analytics
+                  </NavLink>
+                  <NavLink to="/admin/categories" className={navLinkClass}>
+                    <FolderKanban className="h-4 w-4" />
+                    Categories
+                  </NavLink>
+                </>
               )}
               {manageUsers && (
                 <>
                   <NavLink to="/admin/users" className={navLinkClass}>
                     <Users className="h-4 w-4" />
                     Users &amp; Roles
+                  </NavLink>
+                  <NavLink to="/admin/webhooks" className={navLinkClass}>
+                    <Webhook className="h-4 w-4" />
+                    Webhooks
+                  </NavLink>
+                  <NavLink to="/admin/settings" className={navLinkClass}>
+                    <Settings className="h-4 w-4" />
+                    Settings
                   </NavLink>
                   <NavLink to="/admin/audit-logs" className={navLinkClass}>
                     <ClipboardList className="h-4 w-4" />

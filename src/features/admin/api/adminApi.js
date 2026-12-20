@@ -40,4 +40,48 @@ export const adminApi = {
     const { data } = await apiClient.get(ENDPOINTS.ADMIN.AUDIT_LOGS, { params })
     return data
   },
+
+  async getAnalytics(range = '30d') {
+    const { data } = await apiClient.get(ENDPOINTS.ADMIN.ANALYTICS, { params: { range } })
+    return data.data
+  },
+
+  async getSettings() {
+    const { data } = await apiClient.get(ENDPOINTS.ADMIN.SETTINGS)
+    return data
+  },
+
+  async updateSettings(payload) {
+    const { data } = await apiClient.patch(ENDPOINTS.ADMIN.SETTINGS, payload)
+    return data
+  },
+
+  async listWebhooks() {
+    const { data } = await apiClient.get(ENDPOINTS.ADMIN.WEBHOOKS)
+    return data.data
+  },
+
+  async createWebhook(payload) {
+    const { data } = await apiClient.post(ENDPOINTS.ADMIN.WEBHOOKS, payload)
+    return data.data
+  },
+
+  async updateWebhook(id, payload) {
+    const { data } = await apiClient.patch(ENDPOINTS.ADMIN.WEBHOOK_DETAIL(id), payload)
+    return data.data
+  },
+
+  async deleteWebhook(id) {
+    await apiClient.delete(ENDPOINTS.ADMIN.WEBHOOK_DETAIL(id))
+  },
+
+  async listWebhookDeliveries(id) {
+    const { data } = await apiClient.get(ENDPOINTS.ADMIN.WEBHOOK_DELIVERIES(id))
+    return data.data
+  },
+
+  async testWebhook(id) {
+    const { data } = await apiClient.post(ENDPOINTS.ADMIN.WEBHOOK_TEST(id))
+    return data.data
+  },
 }
