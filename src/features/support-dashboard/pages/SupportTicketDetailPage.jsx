@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { ArrowLeft, CheckCircle2, Sparkles } from 'lucide-react'
+import { ArrowLeft, CheckCircle2 } from 'lucide-react'
 import Button from '../../../components/ui/Button'
 import Card from '../../../components/ui/Card'
 import Select from '../../../components/ui/Select'
@@ -14,6 +14,7 @@ import { TICKET_PRIORITIES, TICKET_STATUSES } from '../../../lib/constants'
 import { formatDateTime, getApiErrorMessage } from '../../../lib/formatters'
 import TicketConversation from '../../customer-portal/components/TicketConversation'
 import { supportTicketsApi } from '../api/supportTicketsApi'
+import AiInvestigationPanel from '../components/AiInvestigationPanel'
 import ReplyComposer from '../components/ReplyComposer'
 
 export default function SupportTicketDetailPage() {
@@ -237,17 +238,8 @@ export default function SupportTicketDetailPage() {
             </dl>
           </Card>
 
-          {/* Phase 2 AI Workspace Slot */}
-          <Card className="border-ai-200 bg-ai-50/70 p-5">
-            <div className="flex items-center gap-2 text-ai-600">
-              <Sparkles className="h-4 w-4" />
-              <h2 className="text-sm font-semibold">AI Investigation Panel</h2>
-            </div>
-            <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
-              Gemini ticket classification, RAG knowledge citations, and draft reply approvals will
-              appear here in Phase 2–4.
-            </p>
-          </Card>
+          {/* Phase 2 AI Investigation Panel */}
+          <AiInvestigationPanel ticket={ticket} onTicketUpdated={loadData} />
         </div>
       </div>
     </div>

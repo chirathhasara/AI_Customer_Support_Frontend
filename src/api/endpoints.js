@@ -25,6 +25,10 @@ export const ENDPOINTS = {
     STATUS: (id) => `/support/tickets/${id}/status`,
     REPLY: (id) => `/support/tickets/${id}/reply`,
     RESOLVE: (id) => `/support/tickets/${id}/resolve`,
+    AI_ANALYZE: (id) => `/support/tickets/${id}/ai/analyze`,
+    AI_APPLY_TRIAGE: (id) => `/support/tickets/${id}/ai/apply-triage`,
+    AI_DRAFT_APPROVE: (id, draftId) => `/support/tickets/${id}/ai/drafts/${draftId}/approve`,
+    AI_DRAFT_REJECT: (id, draftId) => `/support/tickets/${id}/ai/drafts/${draftId}/reject`,
     AGENTS: '/support/agents',
   },
   ADMIN: {
