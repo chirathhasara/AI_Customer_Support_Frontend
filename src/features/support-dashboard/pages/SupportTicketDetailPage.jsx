@@ -15,6 +15,7 @@ import { formatDateTime, getApiErrorMessage } from '../../../lib/formatters'
 import TicketConversation from '../../customer-portal/components/TicketConversation'
 import { supportTicketsApi } from '../api/supportTicketsApi'
 import AiInvestigationPanel from '../components/AiInvestigationPanel'
+import EscalationBanner from '../components/EscalationBanner'
 import ReplyComposer from '../components/ReplyComposer'
 
 export default function SupportTicketDetailPage() {
@@ -160,6 +161,8 @@ export default function SupportTicketDetailPage() {
       </div>
 
       <ErrorBanner message={error} />
+
+      <EscalationBanner escalation={ticket.active_escalation} onResolved={loadData} />
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         {/* Conversation & Composer */}

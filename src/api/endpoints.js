@@ -25,6 +25,9 @@ export const ENDPOINTS = {
     STATUS: (id) => `/support/tickets/${id}/status`,
     REPLY: (id) => `/support/tickets/${id}/reply`,
     RESOLVE: (id) => `/support/tickets/${id}/resolve`,
+    ESCALATE: (id) => `/support/tickets/${id}/escalate`,
+    ESCALATIONS: '/support/escalations',
+    ESCALATION_RESOLVE: (id) => `/support/escalations/${id}/resolve`,
     AI_ANALYZE: (id) => `/support/tickets/${id}/ai/analyze`,
     AI_APPLY_TRIAGE: (id) => `/support/tickets/${id}/ai/apply-triage`,
     AI_DRAFT_APPROVE: (id, draftId) => `/support/tickets/${id}/ai/drafts/${draftId}/approve`,
@@ -43,5 +46,10 @@ export const ENDPOINTS = {
     DOCUMENT_DETAIL: (id) => `/knowledge/documents/${id}`,
     REINDEX: (id) => `/knowledge/documents/${id}/reindex`,
     SEARCH: '/knowledge/search',
+  },
+  MONITORING: {
+    WORKFLOW_RUNS: '/agent-executions',
+    TICKET_ACTIVITY: (ticketId) => `/tickets/${ticketId}/agent-activity`,
+    RETRY_RUN: (runId) => `/workflow-runs/${runId}/retry`,
   },
 }

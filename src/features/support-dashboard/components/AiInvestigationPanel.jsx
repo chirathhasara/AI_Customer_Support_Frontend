@@ -7,6 +7,7 @@ import { getApiErrorMessage } from '../../../lib/formatters'
 import { supportAiApi } from '../api/supportAiApi'
 import AiDraftReviewCard from './AiDraftReviewCard'
 import AiExecutionHistoryList from './AiExecutionHistoryList'
+import AiInvestigationFindingsCard from './AiInvestigationFindingsCard'
 import AiTriageSummaryCard from './AiTriageSummaryCard'
 
 export default function AiInvestigationPanel({ ticket, onTicketUpdated }) {
@@ -109,6 +110,8 @@ export default function AiInvestigationPanel({ ticket, onTicketUpdated }) {
         onApplyTriage={handleApplyTriage}
         applying={applying}
       />
+
+      <AiInvestigationFindingsCard workflowRun={ticket.latest_workflow_run} />
 
       {pendingDraft && (
         <AiDraftReviewCard

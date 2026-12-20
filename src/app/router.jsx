@@ -11,6 +11,7 @@ import NewTicketPage from '../features/customer-portal/pages/NewTicketPage'
 import SupportTicketDetailPage from '../features/support-dashboard/pages/SupportTicketDetailPage'
 import TicketQueuePage from '../features/support-dashboard/pages/TicketQueuePage'
 import KnowledgeBasePage from '../features/knowledge-base/pages/KnowledgeBasePage'
+import AgentMonitoringPage from '../features/agent-monitoring/pages/AgentMonitoringPage'
 import AuditLogsPage from '../features/admin/pages/AuditLogsPage'
 import CategoriesPage from '../features/admin/pages/CategoriesPage'
 import UsersAndRolesPage from '../features/admin/pages/UsersAndRolesPage'
@@ -43,6 +44,7 @@ export default function AppRouter() {
             <Route path="/support/tickets" element={<TicketQueuePage />} />
             <Route path="/support/tickets/:id" element={<SupportTicketDetailPage />} />
             <Route path="/support/knowledge" element={<KnowledgeBasePage />} />
+            <Route path="/support/monitoring" element={<AgentMonitoringPage />} />
           </Route>
 
           {/* Admin Console */}
